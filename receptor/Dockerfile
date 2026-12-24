@@ -16,7 +16,7 @@ FROM scratch AS source
 ARG RECEPTOR_COMMIT
 ADD https://github.com/ansible/receptor.git#${RECEPTOR_COMMIT} /
 
-FROM docker.io/library/golang:1.27.3@sha256:0c050feb47802ae436b9030833694a0b80160d08e3b3049ad30bf7c9e724e09d AS builder
+FROM docker.io/library/golang:1.27.5@sha256:3e9fdd830830e9c6005d172aefd8a14aa1fd193c9975c6cb244b7810173f6d1a AS builder
 ARG RECEPTOR_VERSION
 COPY --from=source / /source
 COPY scripts/upgrade-go-modules.sh receptor/go-upgrades.txt /build/
