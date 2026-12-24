@@ -23,6 +23,19 @@
   },
   "packageRules": [
     {
+      "description": "Go toolchain and Go modules carry the security fixes this repository exists for: open their pull requests at any time, not only in the weekly window of the shared preset",
+      "matchDatasources": ["go"],
+      "schedule": ["at any time"],
+      "groupName": "Go modules"
+    },
+    {
+      "description": "Go toolchain image (see above)",
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["docker.io/library/golang"],
+      "schedule": ["at any time"],
+      "groupName": "Go toolchain"
+    },
+    {
       "description": "requirements.txt files are compiled from requirements.in by the pip-compile manager",
       "matchManagers": ["pip_requirements"],
       "enabled": false
