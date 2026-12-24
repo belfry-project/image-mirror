@@ -11,13 +11,13 @@
 ARG ANSIBLE_OPERATOR_VERSION=v1.42.3
 ARG ANSIBLE_OPERATOR_COMMIT=292a56a4877c8093037c0533f3ef3c7a6bbd78e2
 # Rebuild number in the image tag (<upstream version>-belfry.<n>); reset to 1 for a new upstream version
-ARG BELFRY_RELEASE=1
+ARG BELFRY_RELEASE=2
 
 FROM scratch AS source
 ARG ANSIBLE_OPERATOR_COMMIT
 ADD https://github.com/operator-framework/ansible-operator-plugins.git#${ANSIBLE_OPERATOR_COMMIT} /
 
-FROM docker.io/library/golang:1.27.3@sha256:0c050feb47802ae436b9030833694a0b80160d08e3b3049ad30bf7c9e724e09d AS builder
+FROM docker.io/library/golang:1.27.5@sha256:3e9fdd830830e9c6005d172aefd8a14aa1fd193c9975c6cb244b7810173f6d1a AS builder
 ARG ANSIBLE_OPERATOR_VERSION
 ARG ANSIBLE_OPERATOR_COMMIT
 COPY --from=source / /source
