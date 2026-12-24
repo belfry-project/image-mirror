@@ -185,3 +185,39 @@ jobs:
           sbom-path: sbom.spdx.json
           push-to-registry: true
 
+  scan:
+    needs: merge
+    runs-on: ubuntu-latest
+    name: Scan for vulnerabilities
+    permissions:
+      contents: read
+    env:
+      IMAGE: ghcr.io/${{ github.repository_owner }}/${{ inputs.dir }}
+    steps:
+      - uses: actions/checkout@v4
+
+      # A pull request image must not have critical or high findings that the
+      # published image (latest) does not have
+      - name: Compare with the published image
+        if: github.event_name == 'pull_request'
+        uses: belfry-project/.github/actions/image-cve-diff@main
+        with:
+          image: ${{ env.IMAGE }}:pr-${{ github.event.pull_request.number }}
+          base: ${{ env.IMAGE }}:latest
+
+      # On main (push, weekly rebuild) the published image must have no
+      # critical or high finding with a fix: this is what shows that a new Go
+      # release or module fix is needed, even when nobody changed this repository
+      - name: Scan the published image
+        if: github.event_name != 'pull_request'
+        env:
+          # renovate: datasource=github-releases depName=aquasecurity/trivy
+          TRIVY_VERSION: v0.76.2
+        run: |
+          curl -sSL "https://github.com/aquasecurity/trivy/releases/download/${TRIVY_VERSION}/trivy_${TRIVY_VERSION#v}_Linux-64bit.tar.gz" \
+            | sudo tar xz -C /usr/local/bin trivy
+          for platform in linux/amd64 linux/arm64; do
+            trivy image --quiet --scanners vuln --platform "$platform" \
+              --severity CRITICAL,HIGH --ignore-unfixed --exit-code 1 \
+              "${IMAGE}:latest"
+          done
