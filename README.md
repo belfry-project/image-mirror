@@ -20,7 +20,7 @@ image, so it is a drop-in replacement.
 
 ## Tags
 
-- `<upstream version>-belfry.<n>`, e.g. `v1.6.9-belfry.1`, and `latest`:
+- `<upstream version>-belfry.<n>`, e.g. `v1.6.11-belfry.1`, and `latest`:
   built from `main`. The image is rebuilt every week to pick up base image
   and package updates, so the digest behind a tag changes; consumers pin
   `tag@digest` and Renovate proposes the new digests.
@@ -28,7 +28,7 @@ image, so it is a drop-in replacement.
 
 Verify an image with:
 
-    gh attestation verify oci://ghcr.io/belfry-project/receptor:v1.6.9-belfry.1 --owner belfry-project
+    gh attestation verify oci://ghcr.io/belfry-project/receptor:v1.6.11-belfry.1 --owner belfry-project
 
 ## Layout
 

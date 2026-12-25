@@ -1,7 +1,7 @@
 #!/bin/sh
 # Print the versions an image directory's Dockerfile builds, as key=value
 # lines for $GITHUB_OUTPUT:
-#   upstream_version  e.g. v1.6.9 (ARG <NAME>_VERSION=)
+#   upstream_version  e.g. v1.6.11 (ARG <NAME>_VERSION=)
 #   upstream_commit   the upstream commit built (ARG <NAME>_COMMIT=)
 #   belfry_release    our rebuild number (ARG BELFRY_RELEASE=)
 #   go_version        Go toolchain of the builder stage (FROM golang:<version>)
