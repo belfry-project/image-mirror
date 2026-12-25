@@ -7,10 +7,10 @@
 # receptor-python-worker, ansible-runner and dumb-init on UBI 9.
 
 # renovate: datasource=github-tags depName=ansible/receptor
-ARG RECEPTOR_VERSION=v1.6.9
-ARG RECEPTOR_COMMIT=58f9101cfb0d3bc0c11228bebcb51e729d0b99b4
+ARG RECEPTOR_VERSION=v1.6.11
+ARG RECEPTOR_COMMIT=7b92b532345ec4f76c88baba9e3d9ae3a91e07b6
 # Rebuild number in the image tag (<upstream version>-belfry.<n>); reset to 1 for a new upstream version
-ARG BELFRY_RELEASE=2
+ARG BELFRY_RELEASE=1
 
 FROM scratch AS source
 ARG RECEPTOR_COMMIT
